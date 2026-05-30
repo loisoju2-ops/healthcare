@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Health Care, secure, professional, with hero slider and sponsors section">
+  <title>Health Insurance</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #FFFFFF;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bank-dark: #0A2540;
+      --bank-navy: #003057;
+      --bank-accent: #00A859;
+      --bank-light: #F8FAFE;
+      --bank-gray: #5A6874;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: var(--bank-navy); border-radius: 10px; }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      70% { transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+.secondary-nav{
+  margin-left: 300px;
+}
+    .modal-content {
+      background: white;
+      max-width: 440px;
+      width: 90%;
+      border-radius: 32px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    /* Search dropdown */
+    .search-dropdown {
+      position: absolute;
+      right: 0;
+      top: 50px;
+      width: 340px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid #e5e7eb;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.25s ease;
+    }
+
+    .search-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .desktop-nav{
+      @media (max-width: 768px){
+        display: none;
+      }
+    }
+
+   
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 45;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+   .logo-area {
+    margin-top:110px;
+   }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      position: relative;
+    }
+
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, #0A2540 0%, rgba(10, 37, 64, 0.85) 40%, rgba(0, 48, 87, 0.2) 100%);
+      z-index: 1;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      padding: 5rem 2rem;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-content .breadcrumb {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .divider{
+      background-color: #FFFFFF;
+      width: 3px;
+      height: 20px;
+    }
+
+    .slide.active .slide-content h1 {
+      animation: fadeInUp 0.6s ease forwards 0.2s;
+    }
+
+    .slide-content p {
+      font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .slide.active .slide-content p {
+      animation: fadeInUp 0.6s ease forwards 0.4s;
+    }
+    .slide-content h1{
+      font-size: 21px;
+    }
+
+    .slide-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .slide.active .slide-buttons {
+      animation: fadeInUp 0.6s ease forwards 0.6s;
+    }
+
+    /* Slider Navigation Bullets */
+    .slider-bullets {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .bullet {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      padding: 0;
+    }
+
+    .bullet.active {
+      background: var(--bank-accent);
+      width: 28px;
+      border-radius: 20px;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .bullet:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: scale(1.2);
+    }
+
+    /* Sponsors Section */
+    .sponsors-section {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      padding: 3rem 1.5rem;
+      border-top: 1px solid #eef2f6;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .sponsors-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .sponsors-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .sponsors-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--bank-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .sponsors-header p {
+      color: var(--bank-gray);
+      font-size: 0.95rem;
+    }
+
+    .sponsors-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      row-gap: 2rem;
+    }
+
+    .sponsor-item {
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      filter: grayscale(0.1);
+      opacity: 0.8;
+    }
+
+    .sponsor-item:hover {
+      transform: translateY(-5px);
+      filter: grayscale(0);
+      opacity: 1;
+    }
+
+    .sponsor-logo {
+      width: 125px;
+      height: 80px;
+      object-fit: contain;
+      transition: all 0.3s;
+    }
+
+    .sponsor-name {
+      font-size: 0.75rem;
+      color: var(--bank-gray);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .sponsors-grid { gap: 2rem; }
+      .sponsor-logo { width: 100px; height: 60px; }
+      .slide-content h1 { font-size: 2.2rem; }
+      .slide-content { padding: 3rem 1.5rem; min-height: 500px; }
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: flex !important; }
+    }
+
+    @media (max-width: 480px) {
+      .slide-content h1 { font-size: 1.75rem; }
+      .slide-buttons { flex-direction: column; }
+      .sponsor-logo { width: 80px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+  // ============================================================
+
+  // Fade effect, slide-up text, animated bullets, sponsors section
+  // ============================================================
+
+  // Sponsor data - easily replaceable logos (using placeholder images)
+  // To replace: just change the 'logo' URL to your own image path
+  const sponsors = [
+    { id: 1, name: "Molina HealthCare", logo:"images/image (2).png" , alt: "Molina HealthCare" },
+    { id: 2, name: "United healthcare", logo:"images/image (3).png" , alt: "United healthcare" },
+    { id: 3, name: "BlueCross", logo:"images/image (4).png" , alt: "BlueCross" },
+    { id: 4, name: "HenryFord ", logo:"images/image (6).png" , alt: "HenryFord" },
+    { id: 5, name: "Meriden", logo:"images/images (3).png" , alt: "Meriden" },
+    { id: 6, name: "Humana", logo:"images/OIP (17).jpeg" , alt: "Humana" },
+      { id: 7, name: "HAP caresource", logo:"images/HAP Caresource logo.webp" , alt: "HAP caresource" }
+  ];
+
+  // Slide Data (photo-op images)
+  const slides = [
+    {
+      id: 1,
+      image:"images/image (7).png" ,
+      title: "You've successfully logged off.",
+      subtitle: "Quality Healthcare with a Personal Touch.",
+      breadcrumb: "Home / Logout"
+    },
+    {
+      id: 2,
+      image:"images/image (8).png" ,
+      title: "Trusted Experts, Life-changing Care",
+      subtitle: "Your Health, Our Highest Priority",
+      breadcrumb: "Health / Security"
+    },
+     {
+      id: 3,
+      image:"images/image (14).png" ,
+      title: "Stronger Care for Sronger Communities",
+      subtitle: "Home Health Aides and Caregivers.",
+      breadcrumb: "Health / Security"
+    },
+    {
+      id: 4,
+      image: "images/image (11).png",
+      title: "Modern Medicine, Personal Commitment",
+      subtitle: "Healthcare without Compromise",
+      breadcrumb: "Health is Wealth"
+    }
+  ];
+
+  // State
+  let currentPage = 'home';
+  let isLoginModalOpen = false;
+  let isSearchOpen = false;
+  let isMobileMenuOpen = false;
+  let currentSlide = 0;
+  let slideInterval = null;
+
+ 
+
+  // Helper: render entire app
+  function renderApp() {
+    const app = document.getElementById('app');
+    if (!app) return;
+
+    app.innerHTML = `
+      <!-- HEADER - Solid background, NOT transparent -->
+      <header style="position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 ;">
+          <div style="display: flex; justify-content: space-between; align-items: center; height: 80px;">
+            <!-- Logo -->
+            <div class="logo-area" style=" align-items: center; gap: 0.75rem; cursor: pointer;">
+             <img src="images/ChatGPT Image May 28, 2026, 05_16_10 PM.png" style="width:250px; height:250px";  >
+                
+              </div>
+             
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" style="display: flex; gap: 2rem;">
+              
+            </nav>
+
+            <!-- Right Actions -->
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="position: relative;">
+                <button id="searchToggleBtn" style="padding: 0.5rem; border-radius: 50%; background: transparent; border: none; cursor: pointer; font-size: 1.25rem; color: var(--bank-gray);">
+               
+                </button>
+                <div id="searchDropdown" class="search-dropdown">
+                  <div style="padding: 1rem;">
+                    <div style="display: flex; align-items: center; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0.5rem 1rem; background: #f9fafb;">
+                      <i class="fas fa-search" style="color: var(--bank-gray);"></i>
+                      <input type="text" id="searchInput" placeholder="Search services, branches..." style="flex: 1; margin-left: 0.5rem; border: none; outline: none; background: transparent; font-size: 0.875rem;">
+                    </div>
+                    <div id="searchResults" style="margin-top: 0.75rem; max-height: 280px; overflow-y: auto;">
+                      <p style="color: #9ca3af; font-size: 0.75rem; padding: 0.5rem;">Try "branch", "credit card", "security"</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button id="loginBtnHeader" style="background: #45164e; color: white;border-radius:10px; font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 40px; border: none; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;margin-left:1000px;margin-bottom:30px;">
+                <i class="fas fa-arrow-right-to-bracket"></i> Caregiver Portal
+              </button>
+              <button id="mobileMenuToggle" style="display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 4px;">
+                <span style="display: block; width: 22px; height: 2px; background: var(--bank-navy);"></span>
+                <span style="display: block; width: 22px; height: 2px; background: var(--bank-navy);"></span>
+                <span style="display: block; width: 22px; height: 2px; background: var(--bank-navy);"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenuPanel" class="mobile-menu" style="display: block;">
+          <a href="#" data-mobile="About Us" style="display: block; padding: 0.75rem 0; color: var(--bank-dark); font-weight: 500; text-decoration: none;">About Us</a>
+          <a href="#" data-mobile="Apply for Home Help Services" style="display: block; padding: 0.75rem 0; color: var(--bank-dark); font-weight: 500;">Apply for Home Help Services</a>
+          <a href="#" data-mobile="Caregiver Job Opening" style="display: block; padding: 0.75rem 0; color: var(--bank-dark); font-weight: 500;">Caregiver job opening  </a>
+         <a href="#" data-mobile="Caregiver resources" style="display: block; padding: 0.75rem 0; color: var(--bank-dark); font-weight: 500;">Caregiver Resources</a> 
+          <a href="#" data-mobile="Contact Us" style="display: block; padding: 0.75rem 0; color: var(--bank-dark); font-weight: 500;">Contact US</a>
+        </div>
+
+        <!-- Secondary Nav -->
+        <div style="background: var(--bank-navy); color: white; overflow-x: auto;">
+          <div style="max-width: 1280px; margin: 0 auto; padding: 0.75rem 1.5rem; display: flex; gap: 2rem;margin-left:350px;">
+            <button class="subnav-btn" data-page="About Us" style="background: none; border: none; color: white; cursor: pointer; font-weight: 500; font-size: 0.85rem;">About Us</button>
+            <div class="divider" style="background-color:#fff height:150px; width:3px;"></div>
+            <button class="subnav-btn" data-page="Apply for Home Help Services" style="background: none; border: none; color: white; cursor: pointer; font-weight: 500;">Apply for Home Help Services</button><div class="divider"></div>
+            <button class="subnav-btn" data-page="Caregiver Job Opening" style="background: none; border: none; color: white; cursor: pointer; font-weight: 500;">Caregiver Job Opening</button><div class="divider"></div>
+            <button class="subnav-btn" data-page="Caregiver resources" style="background: none; border: none; color: white; cursor: pointer; font-weight: 500;">Caregiver Resources</button><div class="divider"></div>
+               <button class="subnav-btn" data-page="Contact Us" style="background: none; border: none; color: white; cursor: pointer; font-weight: 500;">Contact Us</button> 
+          </div>
+        </div>
+      </header>
+
+      <main>${renderMainContent()}</main>
+
+      <!-- Footer -->
+      ${renderFooter()}
+
+      <!-- Login Modal -->
+      <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--bank-navy);">Sign In</h3>
+            <button id="closeModalBtn" style="background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #6b7280;">&times;</button>
+          </div>
+          <form id="loginForm">
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Email Address</label>
+              <input type="email" id="loginEmail" style="width: 100%; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 14px;">
+              <p id="emailError" style="color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem; display: none;">Valid email required</p>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Password</label>
+              <div style="position: relative;">
+                <input type="password" id="loginPassword" style="width: 100%; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 14px; padding-right: 2.5rem;">
+                <button type="button" id="togglePasswordBtn" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <p id="passwordError" style="color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem; display: none;">Password at least 4 characters</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+              <label><input type="checkbox" id="rememberCheckbox"> Remember me</label>
+              <a href="#" style="color: var(--bank-accent); text-decoration: none;">Forgot password?</a>
+            </div>
+            <button type="submit" id="loginSubmitBtn" style="width: 100%; background: var(--bank-accent); color: white; font-weight: 700; padding: 0.9rem; border: none; border-radius: 40px; cursor: pointer;">Login</button>
+            <div id="loginLoader" style="display: none; text-align: center; margin-top: 1rem;"><i class="fas fa-spinner fa-spin"></i> Authenticating...</div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    attachEventListeners();
+    initSlider();  // Initialize the hero slider with fade effect
+  }
+
+  function renderMainContent() {
+    if (currentPage === 'home') {
+      return `
+        <div class="hero-slider" id="heroSlider">
+          ${slides.map((slide, idx) => `
+            <div class="slide ${idx === currentSlide ? 'active' : ''}" data-slide="${idx}">
+              <img class="slide-bg" src="${slide.image}" alt="Health Scene">
+              <div class="slide-overlay"></div>
+              <div class="slide-content" style="max-width: 1280px; margin: 0 auto; width: 100%;">
+                <div class="breadcrumb">${slide.breadcrumb}</div>
+                <h1>${slide.title}</h1>
+                <p>${slide.subtitle}</p>
+               
+              </div>
+            </div>
+          `).join('')}
+          <div class="slider-bullets">
+            ${slides.map((_, idx) => `<button class="bullet ${idx === currentSlide ? 'active' : ''}" data-slide-index="${idx}"></button>`).join('')}
+          </div>
+        </div>
+        
+        <!-- SPONSORS SECTION - EASILY REPLACEABLE LOGOS -->
+        <div class="sponsors-section">
+          <div class="sponsors-container">
+            <div class="sponsors-header">
+              <h2>Trusted Partners</h2>
+            
+            </div>
+            <div class="sponsors-grid">
+              ${sponsors.map(sponsor => `
+                <div class="sponsor-item" title="${sponsor.name}">
+                  <img class="sponsor-logo" src="${sponsor.logo}" alt="${sponsor.alt}" onerror="this.src='https://placehold.co/140x80/e2e8f0/475569?text=${sponsor.name}'">
+                  <div class="sponsor-name">${sponsor.name}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div style="max-width: 1280px; margin: 4rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          <div style="background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s;">
+            <i class="fas fa-shield-haltered" style="font-size: 2.5rem; color: var(--bank-accent); margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.3rem; font-weight: 700;">Sign In here</h3>
+            <p style="color: #6b7280;">24/7 Service.</p>
+          </div>
+          <div style="background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <i class="fas fa-headset" style="font-size: 2.5rem; color: var(--bank-accent); margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.3rem; font-weight: 700;">24/7 Support</h3>
+          
+          </div>
+          <div style="background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <i class="fas fa-mobile-alt" style="font-size: 2.5rem; color: var(--bank-accent); margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.3rem; font-weight: 700;">Contact Us</h3>
+           
+          </div>
+        </div>
+      `;
+    } else if (currentPage === 'About Us') {
+      return `<div style="max-width: 1024px; margin: 4rem auto; padding: 2rem;"><h1 style="font-size: 2.5rem; font-weight: 800; color: var(--bank-navy);">Apply For Home Service</h1><p style="margin-top: 1rem;">Call us and chat with us. We're here 24/7.</p><div style="margin-top: 2rem; background: #f3f4f6; padding: 1.5rem; border-radius: 20px;"><i class="fas fa-phone-alt"></i> Support: 1-800-555-4357</div></div>`;
+    } else if (currentPage === 'Apply for Home Help Services') {
+      return `<div style="max-width: 1024px; margin: 4rem auto; padding: 2rem;"><h1 style="font-size: 2.5rem; font-weight: 800; color: var(--bank-navy);">Care Giver Job Opening</h1><div style="display: grid; gap: 1.5rem; margin-top: 2rem;"><div style="border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 20px;"><h3>Apply Here</h3><p>Get clients immediately .</p></div><div style="border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 20px;"><h3>Health Care employee's Guide</h3><p>Secure and convenient payments.</p></div></div></div>`;
+    } else if (currentPage === 'Caregiver Job Opening') {
+      return `<div style="max-width: 1024px; margin: 4rem auto; padding: 2rem;"><h1 style="font-size: 2.5rem; font-weight: 800; color: var(--bank-navy);">Locate a home service worker today</h1><div style="margin-top: 2rem; background: #e5e7eb; padding: 2rem; border-radius: 20px; text-align: center;"><i class="fas fa-map-marker-alt" style="font-size: 2rem;"></i><p>1500+ locations nationwide</p></div></div>`;
+    } else if (currentPage === 'Caregiver resources') {
+      return `<div style="max-width: 1024px; margin: 4rem auto; padding: 2rem;"><h1 style="font-size: 2.5rem; font-weight: 800; color: var(--bank-navy);">About Us</h1><p style="margin-top: 1rem;">10+ years of healthcare excellence. Committed to your health success.</p><div style="display: flex; gap: 1rem; margin-top: 2rem;"><div style="background: var(--bank-navy); color: white; padding: 1.5rem; border-radius: 20px; flex:1; text-align: center;">More than 100 health Care Workers</div><div style="background: var(--bank-accent); color: white; padding: 1.5rem; border-radius: 20px; flex:1; text-align: center;">Health Care workers jobs available</div></div></div>`;
+    }
+    return '';
+  }
+
+  function renderFooter() {
+    return `
+      <footer style="background: var(--bank-dark); color: #d1d5db; margin-top: 4rem;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+          <div><i class="fas fa-building-columns" style="font-size: 1.8rem; color: var(--bank-accent);"></i><p style="margin-top: 0.5rem; font-weight: 700; color: white;">In Home Help Agency</p><p>Apply For Home Help Services.</p></div>
+          <div><h4 style="color: white;">Quick Links</h4><button class="footer-nav" data-page="about us" style="background:none; border:none; color:#d1d5db; cursor:pointer; display:block; margin:0.5rem 0;">Care Givers Job Opening</button><button class="footer-nav" data-page="about" style="background:none; border:none; color:#d1d5db; cursor:pointer; display:block;">About Us</button><button class="footer-nav" data-page="Book An Home Service Agent" style="background:none; border:none; color:#d1d5db; cursor:pointer; display:block;">Customer Service</button></div>
+          <div><h4 style="color: white;">Contact</h4><p><i class="fas fa-phone-alt"></i> </p><p><i class="fas fa-envelope"></i> </p><div style="display: flex; gap: 1rem; margin-top: 1rem;"><i class="fab fa-facebook fa-lg"></i><i class="fab fa-twitter fa-lg"></i><i class="fab fa-linkedin fa-lg"></i></div></div>
+          <div><h4 style="color: white;">Newsletter</h4><div style="display: flex;"><input type="email" id="newsletterEmail" placeholder="Your email" style="flex:1; padding:0.5rem; border-radius:8px 0 0 8px; border:none;"><button id="newsletterBtn" style="background: var(--bank-accent); border: none; padding: 0.5rem 1rem; border-radius: 0 8px 8px 0;"><i class="fas fa-paper-plane"></i></button></div><p style="font-size: 0.7rem; margin-top: 1rem;">© 2026 In Home Help Agency</p></div>
+        </div>
+      </footer>
+    `;
+  }
+
+  // Hero Slider Logic: fade transition + animated bullets
+  function initSlider() {
+    const slidesElements = document.querySelectorAll('.slide');
+    const bullets = document.querySelectorAll('.bullet');
+    let slideIndex = currentSlide;
+
+    function updateSlide(index) {
+      slidesElements.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+      bullets.forEach((bullet, i) => {
+        bullet.classList.remove('active');
+        if (i === index) {
+          bullet.classList.add('active');
+          bullet.style.animation = 'none';
+          bullet.offsetHeight;
+          bullet.style.animation = 'popIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1)';
+        }
+      });
+      slideIndex = index;
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      let newIndex = (slideIndex + 1) % slides.length;
+      updateSlide(newIndex);
+    }
+
+    if (slideInterval) clearInterval(slideInterval);
+    slideInterval = setInterval(nextSlide, 6000);
+
+    bullets.forEach((bullet, idx) => {
+      bullet.addEventListener('click', () => {
+        clearInterval(slideInterval);
+        updateSlide(idx);
+        slideInterval = setInterval(nextSlide, 6000);
+      });
+    });
+  }
+
+  // Global event listeners
+  function attachEventListeners() {
+    // Login Modal
+    const modal = document.getElementById('loginModal');
+    const openModalBtns = document.querySelectorAll('#loginBtnHeader, .hero-login-btn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    openModalBtns.forEach(btn => {
+      if (btn) btn.addEventListener('click', () => modal.classList.add('active'));
+    });
+    if (closeModalBtn) closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+    // Login Form Logic
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        let valid = true;
+        if (!email.includes('@')) { document.getElementById('emailError').style.display = 'block'; valid = false; }
+        else { document.getElementById('emailError').style.display = 'none'; }
+        if (password.length < 4) { document.getElementById('passwordError').style.display = 'block'; valid = false; }
+        else { document.getElementById('passwordError').style.display = 'none'; }
+        if (valid) {
+          const loader = document.getElementById('loginLoader');
+          const submitBtn = document.getElementById('loginSubmitBtn');
+          loader.style.display = 'block';
+          submitBtn.disabled = true;
+          setTimeout(() => {
+            alert('Demo: Login Successful!');
+            modal.classList.remove('active');
+            loader.style.display = 'none';
+            submitBtn.disabled = false;
+          }, 1500);
+        }
+      });
+      const togglePwd = document.getElementById('togglePasswordBtn');
+      const pwdField = document.getElementById('loginPassword');
+      if (togglePwd) {
+        togglePwd.addEventListener('click', () => {
+          const type = pwdField.type === 'password' ? 'text' : 'password';
+          pwdField.type = type;
+          togglePwd.innerHTML = `<i class="fas fa-eye${type === 'password' ? '' : '-slash'}"></i>`;
+        });
+      }
+    }
+
+    // Search Dropdown
+    const searchToggle = document.getElementById('searchToggleBtn');
+    const searchDropdown = document.getElementById('searchDropdown');
+    if (searchToggle) {
+      searchToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        searchDropdown.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!searchToggle.contains(e.target) && !searchDropdown.contains(e.target)) {
+          searchDropdown.classList.remove('open');
+        }
+      });
+      const searchInput = document.getElementById('searchInput');
+      const resultsDiv = document.getElementById('searchResults');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase();
+          if (!query) { resultsDiv.innerHTML = '<p style="color:#9ca3af;">Try "Health Insurance", "Get a health Worker"</p>'; return; }
+          const filtered = searchDatabase.filter(item => item.title.toLowerCase().includes(query));
+          if (filtered.length === 0) resultsDiv.innerHTML = '<p>No results</p>';
+          else {
+            resultsDiv.innerHTML = filtered.map(item => `<div style="padding:0.5rem; border-bottom:1px solid #eee;"><div style="color:var(--bank-accent);font-size:0.7rem;">${item.type}</div><div style="font-weight:600;">${item.title}</div><div style="font-size:0.7rem;">${item.desc}</div></div>`).join('');
+          }
+        });
+      }
+    }
+
+    // Subnav & Footer Navigation
+    document.querySelectorAll('.subnav-btn, .footer-nav').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPage = btn.getAttribute('data-page');
+        renderApp();
+      });
+    });
+
+    // Logo home click
+    const logo = document.querySelector('.logo-area');
+    if (logo) logo.addEventListener('click', () => { currentPage = 'home'; renderApp(); });
+
+    // Newsletter subscription
+    const newsletterBtn = document.getElementById('newsletterBtn');
+    if (newsletterBtn) {
+      newsletterBtn.addEventListener('click', () => {
+        const emailInput = document.getElementById('newsletterEmail');
+        if (emailInput && emailInput.value) {
+          alert(`Thanks for subscribing with ${emailInput.value}!`);
+          emailInput.value = '';
+        } else {
+          alert('Please enter a valid email address.');
+        }
+      });
+    }
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileMenuToggle');
+    const mobilePanel = document.getElementById('mobileMenuPanel');
+    if (mobileToggle) {
+      mobileToggle.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+      mobileToggle.addEventListener('click', () => {
+        mobilePanel.classList.toggle('open');
+      });
+      window.addEventListener('resize', () => {
+        mobileToggle.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+        if (window.innerWidth > 768) mobilePanel.classList.remove('open');
+      });
+      document.querySelectorAll('[data-mobile]').forEach(link => {
+        link.addEventListener('click', () => { mobilePanel.classList.remove('open'); });
+      });
+    }
+
+    // Desktop nav hover effects
+    document.querySelectorAll('.desktop-nav a').forEach(link => {
+      link.addEventListener('mouseenter', (e) => e.target.style.color = 'var(--bank-accent)');
+      link.addEventListener('mouseleave', (e) => e.target.style.color = 'var(--bank-dark)');
+    });
+  }
+
+  // Initial render
+  renderApp();
+</script>
+</body>
+</html>
